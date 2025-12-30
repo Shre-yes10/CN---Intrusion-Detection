@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Cybersecurity IoT Security Dashboard Design System */
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 174 100% 50%;
+    --primary-foreground: 222 47% 5%;
+
+    --secondary: 222 30% 15%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 222 30% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 142 76% 45%;
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 174 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom cybersecurity tokens */
+    --cyber-cyan: 174 100% 50%;
+    --cyber-lime: 142 76% 45%;
+    --cyber-red: 0 84% 60%;
+    --cyber-purple: 270 80% 60%;
+    --cyber-orange: 25 95% 55%;
+    --cyber-navy: 222 47% 8%;
+    --cyber-glow: 0 0 20px hsl(174 100% 50% / 0.4);
+    --cyber-glow-red: 0 0 20px hsl(0 84% 60% / 0.4);
+    --cyber-glow-lime: 0 0 20px hsl(142 76% 45% / 0.4);
+
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(174 100% 50% / 0.15), hsl(142 76% 45% / 0.1));
+    --gradient-threat: linear-gradient(135deg, hsl(0 84% 60% / 0.15), hsl(25 95% 55% / 0.1));
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 5%) 0%, hsl(222 47% 8%) 100%);
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 174 100% 50%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 222 30% 15%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 174 100% 50%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply bg-card border border-border rounded-xl backdrop-blur-sm;
+    box-shadow: 0 4px 24px hsl(0 0% 0% / 0.3);
+  }
+
+  .cyber-glow {
+    box-shadow: var(--cyber-glow);
+  }
+
+  .cyber-glow-red {
+    box-shadow: var(--cyber-glow-red);
+  }
+
+  .cyber-glow-lime {
+    box-shadow: var(--cyber-glow-lime);
+  }
+
+  .cyber-gradient {
+    background: var(--gradient-cyber);
+  }
+
+  .threat-gradient {
+    background: var(--gradient-threat);
+  }
+
+  .text-gradient-cyber {
+    background: linear-gradient(135deg, hsl(174 100% 50%), hsl(142 76% 45%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(222 30% 15% / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(222 30% 15% / 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .pulse-threat {
+    animation: pulse-threat 2s ease-in-out infinite;
+  }
+
+  .data-flow {
+    animation: data-flow 3s linear infinite;
+  }
+}
+
+@keyframes pulse-threat {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px hsl(0 84% 60% / 0.4);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 25px hsl(0 84% 60% / 0.6);
+  }
+}
+
+@keyframes data-flow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px hsl(174 100% 50% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(174 100% 50% / 0.6);
+  }
+}
